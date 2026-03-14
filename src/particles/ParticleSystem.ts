@@ -2,7 +2,6 @@ import type { Particle } from '../types';
 import type { WindField } from '../wind/WindField';
 
 const MAX_HISTORY = 12;
-const MIN_HISTORY = 8;
 
 /**
  * ParticleSystem — manages a pool of particles that flow through a wind field.

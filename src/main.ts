@@ -4,6 +4,7 @@ import { WindField } from './wind/WindField';
 import { PerformanceAdapter } from './utils/performance';
 import { ParticleSystem } from './particles/ParticleSystem';
 import { Renderer } from './renderer/Renderer';
+import { StyleSelector } from './ui/StyleSelector';
 
 // ---------------------------------------------------------------------------
 // Bootstrap
@@ -35,7 +36,10 @@ const particleSystem = new ParticleSystem(1000, width, height);
 // 5. Renderer — wires everything together
 const renderer = new Renderer(canvasManager, particleSystem, windField, performanceAdapter);
 
-// 6. Resize handler — re-setup canvas and regenerate wind field if viewport changed significantly
+// 6. Style selector — bottom-right overlay, wired to Renderer
+new StyleSelector(document.body, (style) => renderer.setStyle(style));
+
+// 7. Resize handler — re-setup canvas and regenerate wind field if viewport changed significantly
 canvasManager.onResize(() => {
   const newWidth = canvasManager.getWidth();
   const newHeight = canvasManager.getHeight();
@@ -47,5 +51,5 @@ canvasManager.onResize(() => {
   windField.generate(performance.now());
 });
 
-// 7. Start animation
+// 8. Start animation
 renderer.start();

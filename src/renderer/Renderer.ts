@@ -2,6 +2,8 @@ import type { CanvasManager } from './Canvas';
 import type { ParticleSystem } from '../particles/ParticleSystem';
 import type { WindField } from '../wind/WindField';
 import type { PerformanceAdapter } from '../utils/performance';
+import type { ParticleStyle } from '../types';
+import { drawParticle } from '../particles/particleStyles';
 
 /**
  * Renderer — drives the rAF animation loop.
@@ -29,6 +31,7 @@ export class Renderer {
   private lastTimestamp: number | null = null;
   private frameCount = 0;
   private initialized = false;
+  private currentStyle: ParticleStyle = 'points';
 
   // Bound reference so we can cancel it later
   private readonly boundLoop: FrameRequestCallback;
@@ -50,6 +53,11 @@ export class Renderer {
   start(): void {
     if (this.rafId !== null) return; // already running
     this.rafId = requestAnimationFrame(this.boundLoop);
+  }
+
+  /** Update the active drawing style. Takes effect on the next animation frame. */
+  setStyle(style: ParticleStyle): void {
+    this.currentStyle = style;
   }
 
   /** Stop the animation loop. */
@@ -106,11 +114,10 @@ export class Renderer {
     ctx.fillRect(0, 0, width, height);
 
     // --- 6. Draw particles ---
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
     for (const p of this.particleSystem.getParticles()) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-      ctx.fill();
+      drawParticle(ctx, p, this.currentStyle);
     }
 
     // Schedule next frame

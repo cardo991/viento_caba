@@ -29,7 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Particle flow direction and speed correctly reflects the underlying UV vector field — no circular wraparound artifacts at direction crossings
   4. Particle count automatically adjusts based on device capability — low-end devices receive fewer particles, high-end devices more
   5. User can switch between multiple particle styles (points, hexagons, ribbons, organic shapes) using a UI control
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, shared types, WindField with bilinear UV interpolation
+- [ ] 01-02-PLAN.md — HiDPI canvas, particle system, adaptive performance, rAF renderer loop
+- [ ] 01-03-PLAN.md — Four particle styles (points, hexagons, ribbons, organic) and style selector UI
 
 ### Phase 2: Data Pipeline
 **Goal**: The synthetic wind field is replaced by real Open-Meteo data for CABA and Gran Buenos Aires, the simulation updates live, and a minimal info panel shows current conditions
@@ -70,7 +75,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Canvas Core | 0/TBD | Not started | - |
+| 1. Canvas Core | 0/3 | Planning complete | - |
 | 2. Data Pipeline | 0/TBD | Not started | - |
 | 3. Visual Identity | 0/TBD | Not started | - |
 | 4. Deploy | 0/TBD | Not started | - |

@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Particle flow direction and speed correctly reflects the underlying UV vector field — no circular wraparound artifacts at direction crossings
   4. Particle count automatically adjusts based on device capability — low-end devices receive fewer particles, high-end devices more
   5. User can switch between multiple particle styles (points, hexagons, ribbons, organic shapes) using a UI control
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
 - [ ] 01-01-PLAN.md — Project scaffold, shared types, WindField with bilinear UV interpolation
@@ -75,7 +75,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Canvas Core | 0/3 | Planning complete | - |
+| 1. Canvas Core | 1/3 | In Progress|  |
 | 2. Data Pipeline | 0/TBD | Not started | - |
 | 3. Visual Identity | 0/TBD | Not started | - |
 | 4. Deploy | 0/TBD | Not started | - |

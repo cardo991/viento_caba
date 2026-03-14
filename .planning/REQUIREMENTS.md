@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Rendering
 
 - [ ] **REND-01**: Canvas renderiza partículas animadas a 60fps con trail fading suave
-- [ ] **REND-02**: Campo vectorial usa interpolación bilineal de componentes U/V entre puntos de grilla
+- [x] **REND-02**: Campo vectorial usa interpolación bilineal de componentes U/V entre puntos de grilla
 - [ ] **REND-03**: Canvas se adapta al viewport con soporte HiDPI/Retina (devicePixelRatio)
 - [ ] **REND-04**: Cantidad de partículas se adapta dinámicamente según capacidad del dispositivo
 - [ ] **REND-05**: Usuario puede elegir entre múltiples formas de partículas (puntos, hexágonos, cortinas/ribbons, formas orgánicas que transmitan la sensación del viento)
@@ -79,7 +79,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | REND-01 | Phase 1 | Pending |
-| REND-02 | Phase 1 | Pending |
+| REND-02 | Phase 1 | Complete |
 | REND-03 | Phase 1 | Pending |
 | REND-04 | Phase 1 | Pending |
 | REND-05 | Phase 1 | Pending |

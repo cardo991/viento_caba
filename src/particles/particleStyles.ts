@@ -161,10 +161,10 @@ export function drawParticle(
 ): void {
   // Ensure sane colour defaults (Renderer will override these each frame)
   if (!ctx.fillStyle || ctx.fillStyle === '#000000') {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fillStyle = 'rgba(80, 70, 65, 0.12)';
   }
   if (!ctx.strokeStyle || ctx.strokeStyle === '#000000') {
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.strokeStyle = 'rgba(80, 70, 65, 0.15)';
   }
 
   switch (style) {

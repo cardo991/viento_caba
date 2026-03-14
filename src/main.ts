@@ -1,55 +1,170 @@
 import './style.css';
-import { CanvasManager } from './renderer/Canvas';
-import { WindField } from './wind/WindField';
-import { PerformanceAdapter } from './utils/performance';
-import { ParticleSystem } from './particles/ParticleSystem';
-import { Renderer } from './renderer/Renderer';
-import { StyleSelector } from './ui/StyleSelector';
+import { FabricScene } from './renderer/FabricScene';
+import { FurScene } from './renderer/FurScene';
+import { WaterScene } from './renderer/WaterScene';
+import { WindInfo } from './ui/WindInfo';
+import { TextureSelector, type TextureMode } from './ui/TextureSelector';
+import { Sudestada } from './ui/Sudestada';
+import { fetchWind } from './data/windApi';
+import { getNightFactor } from './utils/daynight';
 
 // ---------------------------------------------------------------------------
-// Bootstrap
+// Canvas management
 // ---------------------------------------------------------------------------
 
-const canvasEl = document.getElementById('canvas') as HTMLCanvasElement | null;
-if (!canvasEl) throw new Error('No #canvas element found in the DOM');
+const container = document.getElementById('canvas-container')!;
 
-// 1. Canvas manager — HiDPI setup
-const canvasManager = new CanvasManager(canvasEl);
-canvasManager.setup();
+function createCanvas(): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.style.display = 'block';
+  c.style.width = '100vw';
+  c.style.height = '100vh';
+  container.appendChild(c);
+  return c;
+}
 
-const width = canvasManager.getWidth();
-const height = canvasManager.getHeight();
+// ---------------------------------------------------------------------------
+// UI
+// ---------------------------------------------------------------------------
 
-// 2. Wind field — ~25px grid cell resolution on 1080p
-//    40 cols × 25 rows gives one cell ≈ 27×27 px on a 1080×675 viewport
-const COLS = 40;
-const ROWS = 25;
-const windField = new WindField(COLS, ROWS);
-windField.generate(0);
+const windInfo = new WindInfo(document.body);
+const sudestada = new Sudestada(document.body);
 
-// 3. Performance adapter — 30-frame rolling window, 60fps target
-const performanceAdapter = new PerformanceAdapter(30, 16.67);
+// ---------------------------------------------------------------------------
+// Wind state
+// ---------------------------------------------------------------------------
 
-// 4. Particle system — 1000 initial particles
-const particleSystem = new ParticleSystem(1000, width, height);
+let windAngle = 135;
+let windSpeed = 18;
+let windTemp: number | undefined;
+let windWeatherCode: number | undefined;
+let liveInterval: ReturnType<typeof setInterval> | null = null;
+let simInterval: ReturnType<typeof setInterval> | null = null;
 
-// 5. Renderer — wires everything together
-const renderer = new Renderer(canvasManager, particleSystem, windField, performanceAdapter);
+function simulateWind(): void {
+  windAngle += (Math.random() - 0.48) * 3;
+  windSpeed += (Math.random() - 0.5) * 1.2;
+  windSpeed = Math.max(5, Math.min(45, windSpeed));
+  windAngle = ((windAngle % 360) + 360) % 360;
+  windTemp = undefined;
+  windWeatherCode = undefined;
+  windInfo.update(windAngle, windSpeed);
+  sudestada.update(windAngle, windSpeed);
+  if (furScene) furScene.setWind(windAngle, windSpeed);
+}
 
-// 6. Style selector — bottom-right overlay, wired to Renderer
-new StyleSelector(document.body, (style) => renderer.setStyle(style));
+async function fetchLiveWind(): Promise<void> {
+  try {
+    const data = await fetchWind();
+    windAngle = data.direction;
+    windSpeed = data.speed;
+    windTemp = data.temperature;
+    windWeatherCode = data.weatherCode;
+    windInfo.update(windAngle, windSpeed, windTemp, windWeatherCode);
+    sudestada.update(windAngle, windSpeed);
+    if (furScene) furScene.setWind(windAngle, windSpeed);
+  } catch {
+    // Keep last known values
+  }
+}
 
-// 7. Resize handler — re-setup canvas and regenerate wind field if viewport changed significantly
-canvasManager.onResize(() => {
-  const newWidth = canvasManager.getWidth();
-  const newHeight = canvasManager.getHeight();
+function startSimulated(): void {
+  stopAll();
+  windInfo.setLive(false);
+  simulateWind();
+  simInterval = setInterval(simulateWind, 3000);
+}
 
-  // Resize particle system to new bounds
-  particleSystem.resize(newWidth, newHeight);
+function startLive(): void {
+  stopAll();
+  windInfo.setLive(true);
+  fetchLiveWind();
+  liveInterval = setInterval(fetchLiveWind, 60_000);
+}
 
-  // Re-generate wind field for new viewport proportions
-  windField.generate(performance.now());
-});
+function stopAll(): void {
+  if (simInterval) { clearInterval(simInterval); simInterval = null; }
+  if (liveInterval) { clearInterval(liveInterval); liveInterval = null; }
+}
 
-// 8. Start animation
-renderer.start();
+// ---------------------------------------------------------------------------
+// Scenes
+// ---------------------------------------------------------------------------
+
+let activeScene: FabricScene | FurScene | WaterScene | null = null;
+let fabricScene: FabricScene | null = null;
+let furScene: FurScene | null = null;
+let waterScene: WaterScene | null = null;
+
+function getTheme(mode: TextureMode): 'light' | 'dark' {
+  return mode === 'peluche' ? 'dark' : 'light';
+}
+
+function switchScene(mode: TextureMode): void {
+  if (activeScene) {
+    activeScene.stop();
+    activeScene.dispose();
+    activeScene = null;
+    fabricScene = null;
+    furScene = null;
+    waterScene = null;
+  }
+
+  while (container.firstChild) container.removeChild(container.firstChild);
+  const canvas = createCanvas();
+
+  const theme = getTheme(mode);
+  windInfo.setTheme(theme);
+  textureSelector.setTheme(theme);
+  sudestada.setTheme(theme);
+
+  if (mode === 'seda') {
+    fabricScene = new FabricScene(canvas);
+    activeScene = fabricScene;
+    applyDayNight();
+  } else if (mode === 'peluche') {
+    furScene = new FurScene(canvas);
+    furScene.setWind(windAngle, windSpeed);
+    activeScene = furScene;
+  } else {
+    waterScene = new WaterScene(canvas);
+    activeScene = waterScene;
+  }
+
+  activeScene.start();
+}
+
+// ---------------------------------------------------------------------------
+// Day/night — updates every 60s, only affects seda mode
+// ---------------------------------------------------------------------------
+
+function applyDayNight(): void {
+  if (fabricScene) {
+    fabricScene.setNightFactor(getNightFactor());
+  }
+}
+
+setInterval(applyDayNight, 60_000);
+
+// ---------------------------------------------------------------------------
+// Texture + Live selector
+// ---------------------------------------------------------------------------
+
+const textureSelector = new TextureSelector(
+  document.body,
+  (mode) => switchScene(mode),
+  (live) => {
+    if (live) {
+      startLive();
+    } else {
+      startSimulated();
+    }
+  },
+);
+
+// ---------------------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------------------
+
+startSimulated();
+switchScene('seda');

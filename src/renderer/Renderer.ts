@@ -31,7 +31,7 @@ export class Renderer {
   private lastTimestamp: number | null = null;
   private frameCount = 0;
   private initialized = false;
-  private currentStyle: ParticleStyle = 'points';
+  private currentStyle: ParticleStyle = 'ribbons';
 
   // Bound reference so we can cancel it later
   private readonly boundLoop: FrameRequestCallback;
@@ -82,7 +82,7 @@ export class Renderer {
     // --- First frame initialisation ---
     if (!this.initialized) {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#0a0a1a';
+      ctx.fillStyle = '#f5f0eb';
       ctx.fillRect(0, 0, width, height);
       this.initialized = true;
     }
@@ -107,15 +107,14 @@ export class Renderer {
     this.particleSystem.update(delta, this.windField, width, height);
 
     // --- 5. Semi-transparent fade overlay (trail effect) ---
-    // Gradually darkens previous frame paint toward the background colour.
-    // alpha=0.15 means each layer fades to ~85% of previous brightness;
-    // trails become invisible after ~7-10 frames (≈0.12-0.17 s).
-    ctx.fillStyle = 'rgba(10, 10, 26, 0.15)';
+    // Gradually fades previous frame paint toward the background colour.
+    // Lower alpha = longer trails. 0.06 gives ~2-3 second trail life.
+    ctx.fillStyle = 'rgba(245, 240, 235, 0.06)';
     ctx.fillRect(0, 0, width, height);
 
     // --- 6. Draw particles ---
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fillStyle = 'rgba(80, 70, 65, 0.12)';
+    ctx.strokeStyle = 'rgba(80, 70, 65, 0.15)';
     for (const p of this.particleSystem.getParticles()) {
       drawParticle(ctx, p, this.currentStyle);
     }

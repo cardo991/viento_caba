@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(git add:*)",
+      "WebSearch",
+      "WebFetch(domain:blog.mapbox.com)",
+      "WebFetch(domain:earth.nullschool.net)",
+      "WebFetch(domain:open-meteo.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.ventusky.com)",
+      "WebFetch(domain:pixijs.com)",
+      "WebFetch(domain:openmeteo.substack.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:windy.app)",
+      "WebFetch(domain:vite.dev)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Skill(gsd:execute-phase)",
+      "Bash(npm run:*)",
+      "Bash(start:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

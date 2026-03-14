@@ -20,7 +20,7 @@ const STYLE_LABELS: Record<ParticleStyle, string> = {
 export class StyleSelector {
   private readonly wrapper: HTMLDivElement;
   private readonly buttons: Map<ParticleStyle, HTMLButtonElement> = new Map();
-  private currentStyle: ParticleStyle = 'points';
+  private currentStyle: ParticleStyle = 'ribbons';
 
   constructor(
     container: HTMLElement,
@@ -52,7 +52,7 @@ export class StyleSelector {
     s.flexDirection = 'column';
     s.gap = '6px';
     s.padding = '10px 12px';
-    s.background = 'rgba(10, 10, 26, 0.72)';
+    s.background = 'rgba(245, 240, 235, 0.85)';
     s.borderRadius = '10px';
     s.backdropFilter = 'blur(8px)';
     s.zIndex = '10';
@@ -80,9 +80,9 @@ export class StyleSelector {
   private applyButtonStyles(btn: HTMLButtonElement): void {
     const s = btn.style;
     s.background = 'transparent';
-    s.border = '1px solid rgba(255, 255, 255, 0.15)';
+    s.border = '1px solid rgba(80, 70, 65, 0.2)';
     s.borderRadius = '6px';
-    s.color = 'rgba(255, 255, 255, 0.75)';
+    s.color = 'rgba(80, 70, 65, 0.6)';
     s.cursor = 'pointer';
     s.fontSize = '12px';
     s.fontFamily = 'system-ui, sans-serif';
@@ -96,14 +96,14 @@ export class StyleSelector {
     for (const [style, btn] of this.buttons) {
       if (style === active) {
         btn.classList.add('active');
-        btn.style.background = 'rgba(255, 255, 255, 0.15)';
-        btn.style.color = 'rgba(255, 255, 255, 1)';
-        btn.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+        btn.style.background = 'rgba(80, 70, 65, 0.1)';
+        btn.style.color = 'rgba(80, 70, 65, 0.9)';
+        btn.style.borderColor = 'rgba(80, 70, 65, 0.4)';
       } else {
         btn.classList.remove('active');
         btn.style.background = 'transparent';
-        btn.style.color = 'rgba(255, 255, 255, 0.75)';
-        btn.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+        btn.style.color = 'rgba(80, 70, 65, 0.6)';
+        btn.style.borderColor = 'rgba(80, 70, 65, 0.2)';
       }
     }
   }

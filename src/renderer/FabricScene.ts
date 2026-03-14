@@ -28,6 +28,10 @@ export class FabricScene {
   private readonly SEGMENTS = 300;
   private readonly SIZE = 24;
 
+  // Wind direction influence
+  private windAngleRad = 0; // radians
+  private windStrength = 0.5; // 0-1 normalized
+
   private rafId: number | null = null;
   private readonly boundLoop: FrameRequestCallback;
 
@@ -96,6 +100,12 @@ export class FabricScene {
     window.addEventListener('resize', this.onResize.bind(this));
   }
 
+  /** Set wind direction and speed — influences fold direction */
+  setWind(angleDeg: number, speedKmh: number): void {
+    this.windAngleRad = (angleDeg * Math.PI) / 180;
+    this.windStrength = Math.min(1, speedKmh / 40);
+  }
+
   /** Set day/night palette. 0 = full day, 1 = full night */
   setNightFactor(f: number): void {
     const dayBg = new THREE.Color(0xfaf8f6);
@@ -120,8 +130,15 @@ export class FabricScene {
   private displace(x: number, z: number, t: number): number {
     const st = t * 0.3;
 
-    const fold = this.noise(x * 0.18, z * 0.18, st) * 2.0;
-    const wave = Math.sin(x * 0.3 + st * 0.7) * Math.cos(z * 0.25 + st * 0.5) * 0.8;
+    // Rotate sample coords by wind direction — folds align with wind
+    const wx = Math.sin(this.windAngleRad);
+    const wz = -Math.cos(this.windAngleRad);
+    const along = x * wx + z * wz; // distance along wind direction
+    const across = x * wz - z * wx; // perpendicular to wind
+
+    const fold = this.noise(x * 0.18, z * 0.18, st + along * 0.01) * 2.0;
+    const wave = Math.sin(across * 0.3 + st * (0.5 + this.windStrength * 0.4))
+               * Math.cos(along * 0.25 + st * 0.5) * 0.8;
 
     const px = Math.sin(st * 0.3) * 2.0;
     const pz = Math.cos(st * 0.4) * 1.8;

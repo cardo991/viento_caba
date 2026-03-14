@@ -24,6 +24,9 @@ export class WaterScene {
   private readonly SEGMENTS = 300;
   private readonly SIZE = 24;
 
+  private windAngleRad = 0;
+  private windStrength = 0.5;
+
   private rafId: number | null = null;
   private readonly boundLoop: FrameRequestCallback;
 
@@ -95,25 +98,35 @@ export class WaterScene {
     window.addEventListener('resize', this.onResize.bind(this));
   }
 
+  setWind(angleDeg: number, speedKmh: number): void {
+    this.windAngleRad = (angleDeg * Math.PI) / 180;
+    this.windStrength = Math.min(1, speedKmh / 40);
+  }
+
   private displace(x: number, z: number, t: number): number {
-    // Faster time evolution than fabric — more fluid
     const st = t * 0.5;
 
-    // Large smooth swells — slower, bigger
-    const swell = this.noise1(x * 0.1, z * 0.1, st * 0.25) * 1.0;
+    // Wind-aligned coordinates
+    const wx = Math.sin(this.windAngleRad);
+    const wz = -Math.cos(this.windAngleRad);
+    const along = x * wx + z * wz;
+    const across = x * wz - z * wx;
 
-    // Medium flowing waves — the main fluid motion
-    const wave1 = this.noise2(x * 0.25, z * 0.25, st * 0.45) * 0.5;
+    // Large swells — travel in wind direction
+    const swell = this.noise1(x * 0.1, z * 0.1, st * 0.25 + along * 0.02) * 1.0;
 
-    // Cross-directional wave for complexity
+    // Medium waves — perpendicular crests, driven by wind
+    const wave1 = this.noise2(x * 0.25, z * 0.25, st * (0.4 + this.windStrength * 0.2)) * 0.5;
+
+    // Cross waves
     const wave2 = this.noise3(x * 0.2 + 30, z * 0.3 + 30, st * 0.35) * 0.35;
 
-    // Fine ripples — fast, small, makes it feel liquid
+    // Fine ripples
     const ripple = this.noise4(x * 0.7, z * 0.7, st * 0.7) * 0.1;
 
-    // Directional flow — like wind pushing water
-    const flow = Math.sin(x * 0.3 + z * 0.15 + st * 0.5) * 0.25
-               + Math.sin(x * 0.15 - z * 0.2 + st * 0.3) * 0.15;
+    // Directional flow — waves travel with the wind
+    const flow = Math.sin(across * 0.3 + along * 0.15 + st * (0.4 + this.windStrength * 0.3)) * 0.25
+               + Math.sin(across * 0.15 - along * 0.2 + st * 0.3) * 0.15;
 
     let h = swell + wave1 + wave2 + ripple + flow;
 

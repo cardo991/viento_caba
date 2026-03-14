@@ -12,21 +12,17 @@ const OPTIONS: TextureOption[] = [
 ];
 
 /**
- * TextureSelector — minimal bottom-right controls.
- * Texture toggle + live weather toggle.
+ * TextureSelector — minimal bottom-right toggle for texture modes.
  */
 export class TextureSelector {
   private readonly wrapper: HTMLDivElement;
   private readonly buttons: Map<TextureMode, HTMLButtonElement> = new Map();
-  private liveBtn!: HTMLButtonElement;
   private current: TextureMode = 'seda';
   private theme: 'light' | 'dark' = 'light';
-  private liveActive = false;
 
   constructor(
     container: HTMLElement,
     private readonly onChange: (mode: TextureMode) => void,
-    private readonly onLiveToggle: (live: boolean) => void,
   ) {
     this.wrapper = document.createElement('div');
     this.build();
@@ -48,12 +44,23 @@ export class TextureSelector {
     s.zIndex = '10';
     s.pointerEvents = 'auto';
 
-    // Texture buttons
     for (const opt of OPTIONS) {
       const btn = document.createElement('button');
       btn.textContent = opt.label;
       btn.dataset.mode = opt.id;
-      this.styleBtn(btn);
+
+      const bs = btn.style;
+      bs.background = 'transparent';
+      bs.border = '1px solid rgba(60, 55, 50, 0.12)';
+      bs.borderRadius = '5px';
+      bs.color = 'rgba(60, 55, 50, 0.4)';
+      bs.cursor = 'pointer';
+      bs.fontSize = '10px';
+      bs.fontFamily = '"JetBrains Mono", "SF Mono", "Fira Code", monospace';
+      bs.letterSpacing = '0.5px';
+      bs.padding = '4px 10px';
+      bs.textTransform = 'uppercase';
+      bs.transition = 'all 0.2s ease';
 
       btn.addEventListener('click', () => {
         if (this.current === opt.id) return;
@@ -65,42 +72,6 @@ export class TextureSelector {
       this.buttons.set(opt.id, btn);
       this.wrapper.appendChild(btn);
     }
-
-    // Separator
-    const sep = document.createElement('div');
-    sep.style.width = '1px';
-    sep.style.alignSelf = 'stretch';
-    sep.style.margin = '2px 2px';
-    sep.style.background = 'rgba(128, 128, 128, 0.2)';
-    this.wrapper.appendChild(sep);
-
-    // Live toggle
-    this.liveBtn = document.createElement('button');
-    this.liveBtn.textContent = 'Live';
-    this.styleBtn(this.liveBtn);
-
-    this.liveBtn.addEventListener('click', () => {
-      this.liveActive = !this.liveActive;
-      this.updateLiveBtn();
-      this.onLiveToggle(this.liveActive);
-    });
-
-    this.wrapper.appendChild(this.liveBtn);
-  }
-
-  private styleBtn(btn: HTMLButtonElement): void {
-    const bs = btn.style;
-    bs.background = 'transparent';
-    bs.border = '1px solid rgba(60, 55, 50, 0.12)';
-    bs.borderRadius = '5px';
-    bs.color = 'rgba(60, 55, 50, 0.4)';
-    bs.cursor = 'pointer';
-    bs.fontSize = '10px';
-    bs.fontFamily = '"JetBrains Mono", "SF Mono", "Fira Code", monospace';
-    bs.letterSpacing = '0.5px';
-    bs.padding = '4px 10px';
-    bs.textTransform = 'uppercase';
-    bs.transition = 'all 0.2s ease';
   }
 
   setTheme(theme: 'light' | 'dark'): void {
@@ -109,20 +80,6 @@ export class TextureSelector {
       ? 'rgba(245, 240, 235, 0.7)'
       : 'rgba(20, 20, 25, 0.6)';
     this.updateActive(this.current);
-    this.updateLiveBtn();
-  }
-
-  private updateLiveBtn(): void {
-    const light = this.theme === 'light';
-    if (this.liveActive) {
-      this.liveBtn.style.background = light ? 'rgba(80, 180, 100, 0.12)' : 'rgba(100, 200, 130, 0.15)';
-      this.liveBtn.style.color = light ? 'rgba(60, 150, 80, 0.8)' : 'rgba(100, 200, 130, 0.85)';
-      this.liveBtn.style.borderColor = light ? 'rgba(60, 150, 80, 0.3)' : 'rgba(100, 200, 130, 0.35)';
-    } else {
-      this.liveBtn.style.background = 'transparent';
-      this.liveBtn.style.color = light ? 'rgba(60, 55, 50, 0.3)' : 'rgba(220, 218, 215, 0.35)';
-      this.liveBtn.style.borderColor = light ? 'rgba(60, 55, 50, 0.1)' : 'rgba(220, 218, 215, 0.15)';
-    }
   }
 
   private updateActive(active: TextureMode): void {

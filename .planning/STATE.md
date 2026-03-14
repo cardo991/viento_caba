@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-canvas-core 01-02-PLAN.md
-last_updated: "2026-03-14T14:28:14.769Z"
-last_activity: "2026-03-14 — Plan 01-01 complete: Vite + TS scaffold, WindField, bilinear UV interpolation, 17 tests green"
+stopped_at: "Checkpoint: Task 3 human-verify — Phase 1 Plan 03 visual sign-off pending"
+last_updated: "2026-03-14T14:34:39.496Z"
+last_activity: "2026-03-14 — Plan 01-02 complete: CanvasManager, PerformanceAdapter, ParticleSystem, Renderer, main.ts wired — 44 tests green"
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
   percent: 67
 ---
 
@@ -50,6 +50,7 @@ Progress: [███████░░░] 67%
 - Trend: stable
 
 *Updated after each plan completion*
+| Phase 01-canvas-core P03 | 4 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,9 @@ Recent decisions affecting current work:
 - [Phase 01-canvas-core]: passWithNoTests: true in vitest config so pre-implementation runs pass without error
 - [Phase 01-canvas-core]: Trail fading via semi-transparent canvas overlay (rgba(10,10,26,0.15)) — organic decay, no gray remnant
 - [Phase 01-canvas-core]: Movement scale factor 0.06 tuned for visual feel at 60fps (~1px/frame per unit wind vector)
+- [Phase 01-canvas-core]: globalAlpha reset after each draw call prevents alpha leaking between particles and trail overlay
+- [Phase 01-canvas-core]: Ribbon history < 2 falls back to drawPoint to avoid degenerate bezier on newly-spawned particles
+- [Phase 01-canvas-core]: StyleSelector uses inline styles only — no injected style tag, avoids CSS specificity collisions
 
 ### Pending Todos
 
@@ -78,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T14:28:14.765Z
-Stopped at: Completed 01-canvas-core 01-02-PLAN.md
+Last session: 2026-03-14T14:34:39.493Z
+Stopped at: Checkpoint: Task 3 human-verify — Phase 1 Plan 03 visual sign-off pending
 Resume file: None

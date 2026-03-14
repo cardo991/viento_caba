@@ -12,7 +12,7 @@ Four phases deliver the project in strict dependency order: first, a correct and
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Canvas Core** - Particle simulation with correct UV interpolation, Retina support, and adaptive performance
+- [x] **Phase 1: Canvas Core** - Particle simulation with correct UV interpolation, Retina support, and adaptive performance (completed 2026-03-14)
 - [ ] **Phase 2: Data Pipeline** - Real Open-Meteo wind data feeds the simulation with auto-refresh and a live info panel
 - [ ] **Phase 3: Visual Identity** - Weather-adaptive color palette, day/night mode, BA geography, and Sudestada label
 - [ ] **Phase 4: Deploy** - Production deployment to GitHub Pages with CORS validation
@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Particle flow direction and speed correctly reflects the underlying UV vector field — no circular wraparound artifacts at direction crossings
   4. Particle count automatically adjusts based on device capability — low-end devices receive fewer particles, high-end devices more
   5. User can switch between multiple particle styles (points, hexagons, ribbons, organic shapes) using a UI control
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 01-01-PLAN.md — Project scaffold, shared types, WindField with bilinear UV interpolation
@@ -75,7 +75,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Canvas Core | 2/3 | In Progress|  |
+| 1. Canvas Core | 3/3 | Complete   | 2026-03-14 |
 | 2. Data Pipeline | 0/TBD | Not started | - |
 | 3. Visual Identity | 0/TBD | Not started | - |
 | 4. Deploy | 0/TBD | Not started | - |

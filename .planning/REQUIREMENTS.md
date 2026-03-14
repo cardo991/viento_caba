@@ -13,8 +13,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **REND-02**: Campo vectorial usa interpolación bilineal de componentes U/V entre puntos de grilla
 - [x] **REND-03**: Canvas se adapta al viewport con soporte HiDPI/Retina (devicePixelRatio)
 - [x] **REND-04**: Cantidad de partículas se adapta dinámicamente según capacidad del dispositivo
-- [ ] **REND-05**: Usuario puede elegir entre múltiples formas de partículas (puntos, hexágonos, cortinas/ribbons, formas orgánicas que transmitan la sensación del viento)
-- [ ] **REND-06**: Selector de estilo de partículas accesible desde la UI
+- [x] **REND-05**: Usuario puede elegir entre múltiples formas de partículas (puntos, hexágonos, cortinas/ribbons, formas orgánicas que transmitan la sensación del viento)
+- [x] **REND-06**: Selector de estilo de partículas accesible desde la UI
 
 ### Data Pipeline
 
@@ -82,8 +82,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REND-02 | Phase 1 | Complete |
 | REND-03 | Phase 1 | Complete |
 | REND-04 | Phase 1 | Complete |
-| REND-05 | Phase 1 | Pending |
-| REND-06 | Phase 1 | Pending |
+| REND-05 | Phase 1 | Complete |
+| REND-06 | Phase 1 | Complete |
 | DATA-01 | Phase 2 | Pending |
 | DATA-02 | Phase 2 | Pending |
 | DATA-03 | Phase 2 | Pending |
